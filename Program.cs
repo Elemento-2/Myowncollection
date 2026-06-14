@@ -63,7 +63,7 @@ builder.Services.AddHttpClient<IAiReviewService, OllamaReviewService>();
 builder.Services.AddHttpClient<ILastFmService, LastFmService>();
 
 var app = builder.Build();
-using (var scope = app.Services.CreateScope())
+/*using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
@@ -77,17 +77,17 @@ using (var scope = app.Services.CreateScope())
 
         db.SaveChanges();
     }
-}
+}*/
 
 
 
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+
+
+app.UseSwagger();
+app.UseSwaggerUI();
+
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

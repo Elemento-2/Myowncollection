@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: music-postgres
+    environment:
+      POSTGRES_DB: musicdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 8686
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  music-api:
+    build: .
+    container_name: music-api
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=musicdb;Username=postgres;Password=8686
+      ASPNETCORE_URLS: http://+:8080
+
+volumes:
+  postgres_data:
