@@ -43,7 +43,7 @@ builder.Services.AddSwaggerGen(options =>
 
 builder.Services.AddScoped<IMusicService, MusicService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=music.db"));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 var jwt = builder.Configuration.GetSection("Jwt");
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(
     options =>
@@ -56,10 +56,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
             ValidateIssuerSigningKey = true,
             ValidIssuer = jwt["Issuer"],
             ValidAudience = jwt["Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt["Key"]))
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt["key"]))
         };
     });
 builder.Services.AddHttpClient<IAiReviewService, OllamaReviewService>();
+builder.Services.AddHttpClient<ILastFmService, LastFmService>();
+
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
@@ -99,5 +101,10 @@ app.Use(async (context, next) =>
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapGet("/",context=>
+{
+    context.Response.Redirect("/swagger");
+    return Task.CompletedTask;
+});
 
 app.Run();

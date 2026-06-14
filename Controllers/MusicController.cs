@@ -14,10 +14,13 @@ namespace MusicApi.Controllers;
 public class MusicController : ControllerBase
 {
     public readonly IMusicService _service;
-    public MusicController(IMusicService service)
+    private readonly ILastFmService _lastfm;
+    public MusicController(IMusicService service,ILastFmService lastfm)
     {
         _service = service;
+        _lastfm = lastfm;
     }
+
     private int GetUserId() =>
     int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [HttpGet]
@@ -53,7 +56,8 @@ public class MusicController : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id,[FromBody] UpdateMusicEntrydto dto)
     {
-        var updated = await _service.UpdateAsync(id, dto, GetUserId());
+        Console.WriteLine("Put hit");
+        var updated = await _service.UpdateAsync(GetUserId(), dto,id);
         return updated ? NoContent() : NotFound();
     }
     [HttpDelete("{id:int}")]
@@ -62,4 +66,12 @@ public class MusicController : ControllerBase
         var deleted = await _service.DeleteAsync(id, GetUserId());
         return deleted ? NoContent() : NotFound();
     }
+    [AllowAnonymous]
+    [HttpGet("art")]
+    public async Task<IActionResult> GetArt(string artist, string album)
+    {
+        var img = await _lastfm.GetAlbumImage(artist, album);
+        return Ok(img);
+    }
+
 }

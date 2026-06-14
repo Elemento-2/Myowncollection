@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "axios": "^1.13.5"
+  },
+  "name": "myowncollection",
+  "version": "1.0.0",
+  "main": "index.js",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "scripts": {
+    "api": "dotnet run",
+    "react": "npm run dev --prefix music-ui",
+    "start-all": "concurrently \"npm run api\" \"npm run react\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

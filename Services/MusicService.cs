@@ -48,6 +48,9 @@ public class MusicService : IMusicService
         entry.Rating = dto.Rating;
         entry.Comment = dto.Comment;
         await _context.SaveChangesAsync();
+        Console.WriteLine($"UserId from token: {UserId}");
+        Console.WriteLine($"Entry id: {id}");
+
         return true;
     }
     public async Task<bool> DeleteAsync(int id,int UserId)
